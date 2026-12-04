@@ -98,6 +98,8 @@ class AiService implements IAiService {
             model: this.model.id,
             apiKey: token,
             streaming: false,
+            // GPT-6 models don't support function tools together with reasoning in Chat Completions API
+            useResponsesApi: this.model.id.startsWith('gpt-6'),
           })
           break
         case 'anthropic':
@@ -329,7 +331,8 @@ class AiService implements IAiService {
   }
 
   private extractThink(message: AIMessage): MessageWithThink {
-    const content = message.content as string
+    // Use text accessor as content can be an array of content blocks (e.g. OpenAI Responses API)
+    const content = message.text
     let think: string | undefined
     if (message.additional_kwargs?.reasoning_content) {
       think = message.additional_kwargs?.reasoning_content as string | undefined
