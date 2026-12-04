@@ -1652,13 +1652,13 @@ __metadata:
   linkType: hard
 
 "@langchain/ollama@npm:^1.2.6":
-  version: 1.2.7
-  resolution: "@langchain/ollama@npm:1.2.7"
+  version: 1.3.1
+  resolution: "@langchain/ollama@npm:1.3.1"
   dependencies:
-    ollama: "npm:^0.6.3"
+    ollama: "npm:^0.6.4"
   peerDependencies:
     "@langchain/core": ^1.0.0
-  checksum: 10/9b25146da72709db96bb3760279469716ec3049f4e17484743b06f573692cc43a767da3606e4cb096606d094a8daa96425a6b0fe6927a42e15a93c1dfd640c91
+  checksum: 10/d1f8458a6d8f12ffc3176f2e69d7e2bdf95d37381dacae6938d382f87c6aa3b3d25b2b6d11942f4a126fcb4cf433ae2a0163c296460e96b84eda8e832c304878
   languageName: node
   linkType: hard
 
@@ -9318,12 +9318,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ollama@npm:^0.6.3":
-  version: 0.6.3
-  resolution: "ollama@npm:0.6.3"
+"ollama@npm:^0.6.4":
+  version: 0.6.4
+  resolution: "ollama@npm:0.6.4"
   dependencies:
     whatwg-fetch: "npm:^3.6.20"
-  checksum: 10/df8e1b3ba40ac9b157da7f072069ba9fb860c8227dce7745e789f893d3c6130ba52d4b4fdd15bb855099387dbe0dbb09d51c1c5e499498936c25f1559e63e13c
+  checksum: 10/049cb781c74f0cc1e854ba938994c8696407185df0fb315843aaf024ced090a30471ecea2a2c3ca4dac8e3c274a18d0615ff50eaa36825b344c19953c9256656
   languageName: node
   linkType: hard
 
