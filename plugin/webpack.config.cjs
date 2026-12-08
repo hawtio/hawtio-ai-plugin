@@ -44,6 +44,12 @@ module.exports = (_, args) => {
             singleton: true,
             requiredVersion: dependencies['@patternfly/react-core'],
           },
+          // dist/esm/package.json of @patternfly/react-icons has no version field,
+          // so the version must be specified explicitly to avoid a Module Federation warning.
+          '@patternfly/react-icons': {
+            requiredVersion: dependencies['@patternfly/react-icons'],
+            version: require('@patternfly/react-icons/package.json').version,
+          },
         },
       }),
       new HtmlWebpackPlugin({
