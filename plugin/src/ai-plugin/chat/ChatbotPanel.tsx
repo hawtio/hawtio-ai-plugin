@@ -19,7 +19,9 @@ import MessageBar from '@patternfly/chatbot/dist/dynamic/MessageBar'
 import MessageBox from '@patternfly/chatbot/dist/dynamic/MessageBox'
 import { Content, Label } from '@patternfly/react-core'
 import React, { Dispatch, useContext, useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import { aiService } from '../common/ai-service'
+import { pluginName as preferencesId } from '../common/globals'
 import { ChatbotContext } from './context'
 import { log } from './globals'
 import { ThinkInfo } from './ThinkInfo'
@@ -158,6 +160,7 @@ const ChatbotPanelHeader: React.FC<{
 }> = ({ isDrawerOpen, setIsDrawerOpen, title, hasCloseButton }) => {
   const { setIsChatbotOpen } = useContext(ChatbotContext)
   const modelName = aiService.getModel()?.name
+  const { search } = useLocation()
 
   return (
     <ChatbotHeader>
@@ -168,7 +171,24 @@ const ChatbotPanelHeader: React.FC<{
         </ChatbotHeaderTitle>
       </ChatbotHeaderMain>
       <ChatbotHeaderActions>
-        {modelName && <Label variant='outline'>{modelName}</Label>}
+        {modelName && (
+          <Label
+            variant='outline'
+            isClickable
+            render={({ className, content, componentRef }) => (
+              <Link
+                to={{ pathname: `/preferences/${preferencesId}`, search }}
+                className={className}
+                ref={componentRef as React.Ref<HTMLAnchorElement>}
+                title='Change the AI model in Preferences'
+              >
+                {content}
+              </Link>
+            )}
+          >
+            {modelName}
+          </Label>
+        )}
         {hasCloseButton && <ChatbotHeaderCloseButton onClick={() => setIsChatbotOpen(false)} />}
       </ChatbotHeaderActions>
     </ChatbotHeader>
