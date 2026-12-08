@@ -38,16 +38,14 @@ export const MODELS: AiModel[] = [
   { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', tool: true, provider: 'google-genai' },
   { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', tool: true, provider: 'google-genai' },
   { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', tool: true, provider: 'google-genai' },
-
-  // Ollama models
-  { id: 'granite4.1:3b', name: 'Granite 4.1 3B', tool: true, provider: 'ollama' },
-  { id: 'llama3:latest', name: 'Llama 3', tool: false, provider: 'ollama' },
-  { id: 'llama3.2:latest', name: 'Llama 3.2', tool: true, provider: 'ollama' },
-  { id: 'gemma4:e4b', name: 'Gemma 4 4B', tool: true, provider: 'ollama' },
-  { id: 'gemma4:e4b-mlx', name: 'Gemma 4 4B MLX', tool: true, provider: 'ollama' },
-  { id: 'phi4:latest', name: 'Phi 4', tool: false, provider: 'ollama' },
-  { id: 'phi3.5:latest', name: 'Phi 3.5', tool: false, provider: 'ollama' },
-  { id: 'qwen3.5:4b', name: 'Qwen 3.5 4B', tool: true, provider: 'ollama' },
-  { id: 'qwen3.5:4b-mlx', name: 'Qwen 3.5 4B MLX', tool: true, provider: 'ollama' },
-  { id: 'qwen3.5:latest', name: 'Qwen 3.5', tool: true, provider: 'ollama' },
 ] as const
+
+/**
+ * Ollama models are installed locally and vary per user, so they are not listed in {@link MODELS}.
+ * The user enters the model name freely instead.
+ */
+export const OLLAMA_DEFAULT_MODEL_ID = 'granite4.2:3b'
+
+export function createOllamaModel(id: string, tool = true): AiModel {
+  return { id, name: id, tool, provider: 'ollama' }
+}
