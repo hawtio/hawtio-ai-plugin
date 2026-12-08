@@ -83,7 +83,13 @@ class AiService implements IAiService {
   }
 
   reset(model: AiModel): void {
-    if (this.model && this.model.id === model.id && this.llm && (!model.tool || this.llmWithTools)) {
+    if (
+      this.model &&
+      this.model.id === model.id &&
+      this.model.tool === model.tool &&
+      this.llm &&
+      (!model.tool || this.llmWithTools)
+    ) {
       return
     }
     log.info('AI model to use:', model.id)

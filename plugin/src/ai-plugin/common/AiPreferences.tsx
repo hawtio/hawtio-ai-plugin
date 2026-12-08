@@ -1,6 +1,7 @@
 import {
   Button,
   CardBody,
+  Checkbox,
   Content,
   Form,
   FormGroup,
@@ -17,7 +18,7 @@ import EyeIcon from '@patternfly/react-icons/dist/esm/icons/eye-icon'
 import EyeSlashIcon from '@patternfly/react-icons/dist/esm/icons/eye-slash-icon'
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table'
 import React, { useState } from 'react'
-import { MODELS, PROVIDERS } from './ai-model'
+import { AiModel, MODELS, OLLAMA_DEFAULT_MODEL_ID, PROVIDERS, createOllamaModel } from './ai-model'
 import {
   AiOptions,
   DEFAULT_MAX_AUTO_TOOL_STEPS,
@@ -46,22 +47,49 @@ const ModelForm: React.FC<{
 }> = ({ options, setOptions }) => {
   const [provider, setProvider] = useState<string>(options.model.provider)
   const [models, setModels] = useState(MODELS.filter(m => m.provider === provider))
+  const [ollamaModelId, setOllamaModelId] = useState(
+    options.model.provider === 'ollama' ? options.model.id : OLLAMA_DEFAULT_MODEL_ID,
+  )
+  const [ollamaTool, setOllamaTool] = useState(options.model.provider === 'ollama' ? options.model.tool : true)
   const [passwordHidden, setPasswordHidden] = useState(true)
+
+  const saveModel = (model: AiModel) => {
+    aiPreferencesService.saveOptions({ model })
+    setOptions({ ...options, model })
+  }
 
   const updateProvider = (provider: string) => {
     setProvider(provider)
+    if (provider === 'ollama') {
+      // Ollama models are entered as free text
+      saveModel(createOllamaModel(ollamaModelId, ollamaTool))
+      return
+    }
     const models = MODELS.filter(m => m.provider === provider)
     setModels(models)
     // Set the first model for the selected provider
-    updateModel(models[0]!.id)
+    saveModel(models[0]!)
   }
 
   const updateModel = (updated: string) => {
     const model = MODELS.find(m => m.id === updated)
     if (model) {
-      aiPreferencesService.saveOptions({ model })
-      setOptions({ ...options, model })
+      saveModel(model)
     }
+  }
+
+  const updateOllamaModel = (updated: string) => {
+    setOllamaModelId(updated)
+    // Keep the previous model while the input is empty
+    const id = updated.trim()
+    if (id) {
+      saveModel(createOllamaModel(id, ollamaTool))
+    }
+  }
+
+  const updateOllamaTool = (updated: boolean) => {
+    setOllamaTool(updated)
+    saveModel(createOllamaModel(options.model.id, updated))
   }
 
   const updateToken = (updated?: string) => {
@@ -84,16 +112,35 @@ const ModelForm: React.FC<{
         </FormSelect>
       </FormGroup>
       <FormGroup fieldId='ai-prefs-form-model' label='Model'>
-        <FormSelect
-          id='ai-prefs-form-model-input'
-          aria-label='Form Select Model'
-          value={options.model.id}
-          onChange={(_, id) => updateModel(id)}
-        >
-          {models.map(m => (
-            <FormSelectOption key={m.id} value={m.id} label={m.name} />
-          ))}
-        </FormSelect>
+        {provider === 'ollama' ? (
+          <>
+            <TextInput
+              id='ai-prefs-form-model-input'
+              aria-label='Form Input Model'
+              placeholder={OLLAMA_DEFAULT_MODEL_ID}
+              value={ollamaModelId}
+              onChange={(_, id) => updateOllamaModel(id)}
+            />
+            <Checkbox
+              id='ai-prefs-form-model-tool-input'
+              label='Support tool calling'
+              isChecked={ollamaTool}
+              onChange={(_, checked) => updateOllamaTool(checked)}
+              className='ai-prefs-form-model-tool'
+            />
+          </>
+        ) : (
+          <FormSelect
+            id='ai-prefs-form-model-input'
+            aria-label='Form Select Model'
+            value={options.model.id}
+            onChange={(_, id) => updateModel(id)}
+          >
+            {models.map(m => (
+              <FormSelectOption key={m.id} value={m.id} label={m.name} />
+            ))}
+          </FormSelect>
+        )}
       </FormGroup>
       <FormGroup fieldId='ai-prefs-form-token' label='API Key / Token (optional)'>
         <InputGroup>
