@@ -22,7 +22,7 @@ hawtio:
   authenticationEnabled: false
   http:
     csp:
-      connectSrc: https://api.openai.com, https://api.anthropic.com, https://generativelanguage.googleapis.com
+      connectSrc: https://api.openai.com, https://api.anthropic.com, https://generativelanguage.googleapis.com, http://127.0.0.1:11434
 
 camel:
   main:
