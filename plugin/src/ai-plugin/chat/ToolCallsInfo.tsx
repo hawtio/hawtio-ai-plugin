@@ -13,9 +13,30 @@ export const ToolCallsInfo: React.FC<{
   call: ToolCall
   index: number
 }> = ({ call, index }) => {
+  const hasArgs = call.args && Object.keys(call.args).length > 0
+
   return (
-    <Alert key={index} variant='info' customIcon={<WrenchIcon />} title={call.name} isInline>
-      <p>Args: {JSON.stringify(call.args)}</p>
+    <Alert key={index} variant='info' customIcon={<WrenchIcon />} title={call.name} isInline isExpandable>
+      {hasArgs ? (
+        <div style={{ marginTop: '8px' }}>
+          <span style={{ fontWeight: 'bold' }}>Arguments:</span>
+          <pre
+            style={{
+              marginTop: '4px',
+              padding: '8px',
+              background: 'rgba(0, 0, 0, 0.05)',
+              borderRadius: '4px',
+              overflowX: 'auto',
+              fontFamily: 'monospace',
+              fontSize: '0.85em',
+            }}
+          >
+            <code>{JSON.stringify(call.args, null, 2)}</code>
+          </pre>
+        </div>
+      ) : (
+        <p style={{ marginTop: '8px', fontStyle: 'italic', fontSize: '0.9em' }}>No arguments</p>
+      )}
     </Alert>
   )
 }
