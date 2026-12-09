@@ -65,7 +65,7 @@ export interface IAiService {
     answer: AIMessage | string,
     autoApproved: boolean,
     ThinkInfo: ComponentType<{ think: string }>,
-    ToolCallsInfo: ComponentType<{ call: ToolCall; index: number }>,
+    ToolCallsInfo: ComponentType<{ toolCalls: ToolCall[] }>,
     ToolCallsApprove: ComponentType<{ toolCalls: ToolCall[]; messageId: string }>,
   ): MessageProps
 }
@@ -350,7 +350,7 @@ class AiService implements IAiService {
     answer: AIMessage | string,
     autoApproved: boolean,
     ThinkInfo: ComponentType<{ think: string }>,
-    ToolCallsInfo: ComponentType<{ call: ToolCall; index: number }>,
+    ToolCallsInfo: ComponentType<{ toolCalls: ToolCall[] }>,
     ToolCallsApprove: ComponentType<{ toolCalls: ToolCall[]; messageId: string }>,
   ): MessageProps {
     if (typeof answer === 'string') {
@@ -372,7 +372,7 @@ class AiService implements IAiService {
       .map(call => `**${call.name}**`)
       .filter((name, index, self) => self.indexOf(name) === index)
       .join(', ')
-    const beforeMainContent = toolCalls.map((call, index) => createElement(ToolCallsInfo, { key: index, call, index }))
+    const beforeMainContent = [createElement(ToolCallsInfo, { key: 'tool-calls', toolCalls })]
 
     if (autoApproved) {
       const content = `Auto-approved ${toolCalls.length} tool ${isMultiple ? 'calls' : 'call'}: ${toolNames}`
