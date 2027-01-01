@@ -1573,8 +1573,8 @@ __metadata:
   linkType: hard
 
 "@langchain/core@npm:^1.5.3":
-  version: 1.5.3
-  resolution: "@langchain/core@npm:1.5.3"
+  version: 1.5.7
+  resolution: "@langchain/core@npm:1.5.7"
   dependencies:
     "@cfworker/json-schema": "npm:^4.1.4"
     "@standard-schema/spec": "npm:^1.1.0"
@@ -1583,7 +1583,7 @@ __metadata:
     mustache: "npm:^4.2.0"
     p-queue: "npm:^6.6.2"
     zod: "npm:^4.6.6"
-  checksum: 10/e5bf70daff8700cfe9fc36cc715507ab7a97816bb68ad1d456546a6ed450321e79d3427dfc44b91ff45cc731e7a192bc9c037d88b0b998b82ecf7a9d4e6d4dfe
+  checksum: 10/d47922a49385ea7905a9b9b2d48b85cd1d7d1a89ab2118948ebab00f748e3b78bec6da03f49460676f3f6495bc8f60f28edab304e3cb06cc3f26acd00a354392
   languageName: node
   linkType: hard
 
